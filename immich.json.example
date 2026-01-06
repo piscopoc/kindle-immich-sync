@@ -1,0 +1,5 @@
+{
+    "immich_url": "https://your-immich-instance.com/api",
+    "api_key": "YOUR_API_KEY",
+    "album_name": "kindle"
+}
