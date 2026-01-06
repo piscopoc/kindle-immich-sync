@@ -1,7 +1,7 @@
 #!/bin/sh
 
 PWD=$(pwd)
-LOG="/mnt/us/gphotos.log"
+LOG="/mnt/us/immich.log"
 SLEEP_MINUTES=1440 #24h
 FBINK="fbink -q"
 FONT="regular=/usr/java/lib/fonts/Palatino-Regular.ttf"
@@ -34,7 +34,7 @@ echo "`date '+%Y-%m-%d_%H:%M:%S'`: Starting up, killing framework et. al." >> $L
 stop lab126_gui
 ### give an update to the outside world...
 echo 0 > $FBROTATE
-$FBINK -w -c -f -m -t $FONT,size=20,top=410,bottom=0,left=0,right=0 "Starting gphotos..." > /dev/null 2>&1
+$FBINK -w -c -f -m -t $FONT,size=20,top=410,bottom=0,left=0,right=0 "Starting immich..." > /dev/null 2>&1
 #echo 3 > $FBROTATE
 sleep 1
 ### keep stopping stuff
@@ -116,7 +116,7 @@ while true; do
 
     BAT=$(gasgauge-info -c)
     $FBINK -x 20 "Getting new image..."
-    ./get_gphoto.py
+    ./get_immich.py
     fbink -q -c -f -i photo.jpg -g w=-1,h=-1,dither=PASSTHROUGH
     fbink -q $BAT
 
